@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TBC Arena Toolkit</title>
+  <meta name="description" content="A GitHub Pages-ready TBC Classic arena toolkit: arena points calculator, comp matchup cheat sheets, and macro builder." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">The Burning Crusade Arena · Static GitHub Pages Tool</p>
+      <h1>TBC Arena Toolkit</h1>
+      <p class="lede">Calculate weekly arena points, study TBC-only comp plans, and generate copy-ready arena macros. Everything runs locally in your browser: no backend, no login, no API keys.</p>
+      <div class="hero__actions">
+        <a href="#points" class="button button--primary">Calculate Points</a>
+        <a href="#cheatsheet" class="button">Open Cheat Sheets</a>
+        <a href="#macros" class="button">Build Macros</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card notice" id="sources">
+      <h2>Data notes</h2>
+      <p>This app is intentionally <strong>TBC-only</strong>. Arena points use Blizzard’s published Burning Crusade Anniversary bracket rules. Comp rankings and macro patterns are seeded from high-rated TBC PvP education sources, especially Skill Capped TBC Classic tier lists/guides, then simplified into practical cheat-sheet notes. Treat matchup plans as a starting point: map, race, gear, season, and individual play matter.</p>
+      <details>
+        <summary>View included sources</summary>
+        <ul>
+          <li>Blizzard forum post: Burning Crusade Classic Anniversary arena points rules/formula, Feb. 18, 2026.</li>
+          <li>Skill Capped TBC Classic 2v2 tier list, Patch 2.5.5, Jan. 2026.</li>
+          <li>Skill Capped TBC Classic 3v3 tier list, Patch 2.5.5, Jan. 2026.</li>
+          <li>Skill Capped TBC Classic class macro pages, Patch 2.5.5.</li>
+          <li>Wowhead/Bolt arena macro guide for general arena-targeting and macro syntax concepts.</li>
+          <li>Classic focus macro references for focus usage concepts.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card" id="points">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tool 1</p>
+          <h2>Arena Points Calculator</h2>
+        </div>
+        <span class="pill">TBC Anniversary formula</span>
+      </div>
+      <p class="helper">Enter each bracket’s rating and games played. The app marks eligible brackets and highlights the weekly payout from your best eligible bracket.</p>
+
+      <div class="grid grid--3">
+        <label class="field">
+          <span>2v2 rating</span>
+          <input id="rating2" type="number" min="0" max="4000" value="1500" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>3v3 rating</span>
+          <input id="rating3" type="number" min="0" max="4000" value="1500" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>5v5 rating</span>
+          <input id="rating5" type="number" min="0" max="4000" value="1500" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>2v2 games played</span>
+          <input id="games2" type="number" min="0" max="200" value="10" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>3v3 games played</span>
+          <input id="games3" type="number" min="0" max="200" value="0" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>5v5 games played</span>
+          <input id="games5" type="number" min="0" max="200" value="0" inputmode="numeric" />
+        </label>
+      </div>
+
+      <div class="result-grid" id="pointsResults"></div>
+
+      <div class="subcard">
+        <h3>Purchase planning</h3>
+        <div class="grid grid--3">
+          <label class="field">
+            <span>Current arena points</span>
+            <input id="currentPoints" type="number" min="0" value="0" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>Target item cost</span>
+            <input id="targetCost" type="number" min="0" value="1875" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>Weekly points override</span>
+            <input id="weeklyOverride" type="number" min="0" placeholder="Optional" inputmode="numeric" />
+          </label>
+        </div>
+        <p id="purchasePlan" class="big-result"></p>
+      </div>
+    </section>
+
+    <section class="card" id="cheatsheet">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tool 2</p>
+          <h2>Arena Comp + Matchup Cheat Sheet</h2>
+        </div>
+        <span class="pill">2v2 + 3v3</span>
+      </div>
+      <p class="helper">Choose your bracket and comp to get win condition, opener, target plan, danger buttons, and common matchup notes. Notes are deliberately concise so you can use them between queues.</p>
+
+      <div class="grid grid--2">
+        <label class="field">
+          <span>Bracket</span>
+          <select id="bracketSelect">
+            <option value="2v2">2v2</option>
+            <option value="3v3">3v3</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Your comp</span>
+          <select id="compSelect"></select>
+        </label>
+      </div>
+      <div id="compCard" class="comp-card"></div>
+
+      <div class="subcard">
+        <h3>Matchup quick plan</h3>
+        <div class="grid grid--2">
+          <label class="field">
+            <span>Enemy style / comp</span>
+            <select id="enemySelect"></select>
+          </label>
+          <label class="field">
+            <span>Your note</span>
+            <input id="customNote" type="text" placeholder="Example: Their priest plays aggressive for fears" />
+          </label>
+        </div>
+        <div id="matchupCard" class="matchup-card"></div>
+        <button id="copyMatchup" class="button button--primary" type="button">Copy matchup plan</button>
+      </div>
+    </section>
+
+    <section class="card" id="macros">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tool 3</p>
+          <h2>Arena Macro Builder</h2>
+        </div>
+        <span class="pill">copy-ready</span>
+      </div>
+      <p class="helper">Generate TBC-style focus, arena1/2/3, party, and utility macros. Edit the spell names freely before copying.</p>
+
+      <div class="grid grid--3">
+        <label class="field">
+          <span>Class</span>
+          <select id="classSelect"></select>
+        </label>
+        <label class="field">
+          <span>Macro type</span>
+          <select id="macroType"></select>
+        </label>
+        <label class="field">
+          <span>Spell / ability</span>
+          <input id="spellInput" type="text" placeholder="Polymorph" />
+        </label>
+        <label class="field">
+          <span>Modifier key</span>
+          <select id="modifierSelect">
+            <option value="shift">Shift</option>
+            <option value="ctrl">Ctrl</option>
+            <option value="alt">Alt</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Rank text</span>
+          <input id="rankInput" type="text" placeholder="Optional, e.g. (Rank 1)" />
+        </label>
+        <label class="field check-field">
+          <input id="includeTooltip" type="checkbox" checked />
+          <span>Include #showtooltip</span>
+        </label>
+      </div>
+      <div id="macroSuggestions" class="chips"></div>
+      <textarea id="macroOutput" class="code-output" spellcheck="false" rows="10"></textarea>
+      <div class="button-row">
+        <button id="copyMacro" class="button button--primary" type="button">Copy macro</button>
+        <button id="saveMacro" class="button" type="button">Save favorite</button>
+        <button id="clearFavorites" class="button button--danger" type="button">Clear favorites</button>
+      </div>
+
+      <div class="subcard">
+        <h3>Saved favorites</h3>
+        <div id="savedMacros" class="saved-list"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Export / Import local data</h2>
+      <p class="helper">Favorites and personal notes are stored in your browser only. Use export/import to move them between devices.</p>
+      <div class="button-row">
+        <button id="exportData" class="button" type="button">Export JSON</button>
+        <label class="button file-button">Import JSON<input id="importData" type="file" accept="application/json" /></label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built for static hosting. Not affiliated with Blizzard Entertainment, Wowhead, Skill Capped, or any guide source. World of Warcraft and The Burning Crusade are trademarks of Blizzard Entertainment.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
